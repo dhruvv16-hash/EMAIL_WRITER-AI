@@ -77,18 +77,21 @@ cd EMAIL_WRITER-AI
 
 ### 2. Configure Gemini API Key (Backend)
 
-Open this file:
+Set your Gemini API key as an environment variable (recommended, no secrets in git):
 
-- email-writer-sb/src/main/resources/application.yaml
+Windows PowerShell:
 
-Set your Gemini API key:
-
-```yaml
-gemini:
-  api:
-    url: https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=
-    key: YOUR_GEMINI_API_KEY
+```powershell
+$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 ```
+
+macOS/Linux:
+
+```bash
+export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+```
+
+The backend reads this value using `GEMINI_API_KEY` from `application.yaml`.
 
 ### 3. Run Spring Boot Backend
 
